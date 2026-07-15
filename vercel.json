@@ -1,6 +1,6 @@
 {
-  "buildCommand": "cd grad-pathway-ai && npm run build",
-  "outputDirectory": "grad-pathway-ai/dist/client",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "framework": null,
   "routes": [
     {
