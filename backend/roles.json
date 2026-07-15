@@ -1,0 +1,201 @@
+{
+  "AI Engineer": [
+    "python", "pytorch", "transformers", "rag",
+    "vector db", "langchain", "docker", "mlops"
+  ],
+
+  "Machine Learning Engineer": [
+    "python", "scikit-learn", "tensorflow", "statistics",
+    "sql", "mlops", "docker", "aws", "spark"
+  ],
+
+  "Deep Learning Engineer": [
+    "python", "tensorflow", "pytorch", "cnn",
+    "rnn", "lstm", "transformers", "gpu",
+    "cuda", "computer vision"
+  ],
+
+  "NLP Engineer": [
+    "python", "nlp", "transformers", "bert",
+    "llm", "langchain", "huggingface", "tokenization",
+    "vector db", "rag"
+  ],
+
+  "Computer Vision Engineer": [
+    "python", "opencv", "cnn", "tensorflow",
+    "pytorch", "yolo", "image processing",
+    "object detection", "segmentation"
+  ],
+
+  "MLOps Engineer": [
+    "python", "docker", "kubernetes",
+    "mlflow", "airflow", "aws", "azure",
+    "ci/cd", "terraform", "monitoring"
+  ],
+
+  "Data Scientist": [
+    "python", "pandas", "numpy",
+    "machine learning", "deep learning",
+    "statistics"
+  ],
+
+  "Data Analyst": [
+    "excel", "sql", "python",
+    "power bi", "tableau", "statistics",
+    "data visualization", "pandas"
+  ],
+
+  "Business Intelligence Engineer": [
+    "sql", "power bi", "tableau",
+    "excel", "data warehouse",
+    "etl", "dashboards"
+  ],
+
+  "Backend Developer": [
+    "java", "spring boot", "mysql",
+    "rest api", "microservices",
+    "docker", "kubernetes"
+  ],
+
+  "Java Developer": [
+    "java", "spring boot",
+    "hibernate", "jdbc",
+    "mysql", "rest api",
+    "maven", "git"
+  ],
+
+  "Python Developer": [
+    "python", "django",
+    "fastapi", "flask",
+    "rest api", "postgresql",
+    "docker", "git"
+  ],
+
+  "Frontend Developer": [
+    "html", "css", "javascript",
+    "typescript", "react",
+    "tailwind", "redux",
+    "bootstrap", "git"
+  ],
+
+  "Full Stack Developer": [
+    "react", "node.js",
+    "typescript", "postgresql",
+    "rest api", "tailwind",
+    "git", "ci/cd", "aws"
+  ],
+
+  "Software Engineer": [
+    "java", "c++", "dsa",
+    "system design", "git",
+    "databases", "os",
+    "networking", "rest api"
+  ],
+
+  "DevOps Engineer": [
+    "docker", "kubernetes",
+    "jenkins", "terraform",
+    "aws", "linux",
+    "ci/cd", "ansible",
+    "monitoring"
+  ],
+
+  "Cloud Engineer": [
+    "aws", "azure",
+    "gcp", "docker",
+    "kubernetes", "terraform",
+    "linux", "networking"
+  ],
+
+  "Site Reliability Engineer": [
+    "linux", "docker",
+    "kubernetes", "aws",
+    "monitoring", "prometheus",
+    "grafana", "terraform"
+  ],
+
+  "Cybersecurity Engineer": [
+    "network security",
+    "ethical hacking",
+    "linux", "wireshark",
+    "burp suite", "firewalls",
+    "cryptography", "python"
+  ],
+
+  "Network Engineer": [
+    "networking",
+    "tcp/ip", "routing",
+    "switching", "firewalls",
+    "dns", "linux"
+  ],
+
+  "Database Administrator": [
+    "mysql", "postgresql",
+    "oracle", "sql",
+    "backup", "performance tuning",
+    "indexing", "replication"
+  ],
+
+  "QA Automation Engineer": [
+    "selenium", "java",
+    "python", "testng",
+    "cypress", "api testing",
+    "jira", "git"
+  ],
+
+  "Android Developer": [
+    "java", "kotlin",
+    "android studio",
+    "firebase", "xml",
+    "rest api", "sqlite"
+  ],
+
+  "Flutter Developer": [
+    "dart", "flutter",
+    "firebase", "rest api",
+    "provider", "bloc",
+    "android", "ios"
+  ],
+
+  "Blockchain Developer": [
+    "solidity", "ethereum",
+    "smart contracts",
+    "web3", "hardhat",
+    "truffle", "javascript"
+  ],
+
+  "Web3 Developer": [
+    "solidity", "rust",
+    "web3", "ethers.js",
+    "hardhat", "metamask",
+    "smart contracts"
+  ],
+
+  "Game Developer": [
+    "c++", "unity",
+    "unreal engine",
+    "c#", "opengl",
+    "physics", "graphics"
+  ],
+
+  "Embedded Systems Engineer": [
+    "c", "c++",
+    "microcontrollers",
+    "arduino", "raspberry pi",
+    "embedded c", "rtos"
+  ],
+
+  "IoT Engineer": [
+    "arduino", "raspberry pi",
+    "mqtt", "embedded c",
+    "python", "sensors",
+    "cloud", "iot"
+  ],
+
+  "AR/VR Developer": [
+    "unity", "unreal engine",
+    "c#", "vr",
+    "arcore", "arkit",
+    "3d graphics"
+  ]
+}
