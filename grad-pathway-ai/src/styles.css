@@ -180,3 +180,34 @@
   scrollbar-width: thin;
   scrollbar-color: #2a2d3a transparent;
 }
+/* Sidebar item 3D hover effect */
+[data-sidebar="menu-button"]:hover {
+  color: #e0e7ff !important;
+  background: rgba(99, 102, 241, 0.08) !important;
+  border: 1px solid rgba(99, 102, 241, 0.25) !important;
+  transform: translateX(3px) translateY(-1px) !important;
+  box-shadow:
+    -4px 0 12px rgba(99, 102, 241, 0.35),
+    0 4px 16px rgba(99, 102, 241, 0.15),
+    inset 0 0 12px rgba(99, 102, 241, 0.05) !important;
+  transition: all 0.2s ease !important;
+}
+
+[data-sidebar="menu-button"] {
+  transition: all 0.2s ease !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  position: relative !important;
+}
+
+/* Blue left bar on hover */
+[data-sidebar="menu-button"]:hover::before {
+  content: '' !important;
+  position: absolute !important;
+  left: -1px !important;
+  top: 20% !important;
+  height: 60% !important;
+  width: 3px !important;
+  background: #6366f1 !important;
+  border-radius: 0 3px 3px 0 !important;
+}

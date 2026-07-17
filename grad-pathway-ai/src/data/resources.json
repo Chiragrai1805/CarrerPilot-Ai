@@ -1,0 +1,108 @@
+{
+  "categories": [
+    {
+      "name": "DSA",
+      "icon": "Code2",
+      "color": "text-blue-400",
+      "bg": "bg-blue-500/10",
+      "skills": ["dsa", "algorithms", "competitive programming", "coding"],
+      "resources": [
+        { "id": "dsa-1", "name": "NeetCode 150", "url": "https://neetcode.io/practice", "tag": "Free", "votes": 0 },
+        { "id": "dsa-2", "name": "Striver's SDE Sheet", "url": "https://takeuforward.org/interviews/strivers-sde-sheet", "tag": "Free", "votes": 0 },
+        { "id": "dsa-3", "name": "LeetCode Patterns", "url": "https://leetcode.com/explore/", "tag": "Free", "votes": 0 },
+        { "id": "dsa-4", "name": "Cracking the Coding Interview", "url": "https://www.crackingthecodinginterview.com", "tag": "Book", "votes": 0 }
+      ]
+    },
+    {
+      "name": "Machine Learning",
+      "icon": "Brain",
+      "color": "text-emerald-400",
+      "bg": "bg-emerald-500/10",
+      "skills": ["machine learning", "ml", "ai", "data science", "python"],
+      "resources": [
+        { "id": "ml-1", "name": "Andrew Ng's ML Specialization", "url": "https://www.coursera.org/specializations/machine-learning-introduction", "tag": "Course", "votes": 0 },
+        { "id": "ml-2", "name": "Hands-On ML (Aurélien Géron)", "url": "https://www.oreilly.com/library/view/hands-on-machine-learning/9781492032632/", "tag": "Book", "votes": 0 },
+        { "id": "ml-3", "name": "Fast.ai Practical ML", "url": "https://course.fast.ai", "tag": "Free", "votes": 0 },
+        { "id": "ml-4", "name": "Scikit-learn docs", "url": "https://scikit-learn.org/stable/user_guide.html", "tag": "Docs", "votes": 0 }
+      ]
+    },
+    {
+      "name": "Deep Learning",
+      "icon": "Cpu",
+      "color": "text-purple-400",
+      "bg": "bg-purple-500/10",
+      "skills": ["deep learning", "neural networks", "pytorch", "tensorflow", "ai"],
+      "resources": [
+        { "id": "dl-1", "name": "Deep Learning Specialization", "url": "https://www.coursera.org/specializations/deep-learning", "tag": "Course", "votes": 0 },
+        { "id": "dl-2", "name": "PyTorch tutorials", "url": "https://pytorch.org/tutorials/", "tag": "Docs", "votes": 0 },
+        { "id": "dl-3", "name": "CS231n Stanford", "url": "http://cs231n.stanford.edu", "tag": "Free", "votes": 0 },
+        { "id": "dl-4", "name": "Dive into Deep Learning", "url": "https://d2l.ai", "tag": "Free", "votes": 0 }
+      ]
+    },
+    {
+      "name": "Generative AI",
+      "icon": "Sparkles",
+      "color": "text-amber-400",
+      "bg": "bg-amber-500/10",
+      "skills": ["generative ai", "llm", "langchain", "gpt", "ai", "prompt engineering"],
+      "resources": [
+        { "id": "gen-1", "name": "LangChain docs", "url": "https://python.langchain.com/docs/get_started/introduction", "tag": "Docs", "votes": 0 },
+        { "id": "gen-2", "name": "OpenAI Cookbook", "url": "https://cookbook.openai.com", "tag": "Free", "votes": 0 },
+        { "id": "gen-3", "name": "RAG from scratch", "url": "https://github.com/langchain-ai/rag-from-scratch", "tag": "GitHub", "votes": 0 },
+        { "id": "gen-4", "name": "Awesome LLM Apps", "url": "https://github.com/Shubhamsaboo/awesome-llm-apps", "tag": "GitHub", "votes": 0 }
+      ]
+    },
+    {
+      "name": "System Design",
+      "icon": "Network",
+      "color": "text-cyan-400",
+      "bg": "bg-cyan-500/10",
+      "skills": ["system design", "backend", "architecture", "distributed systems"],
+      "resources": [
+        { "id": "sd-1", "name": "Grokking System Design", "url": "https://www.designgurus.io/course/grokking-the-system-design-interview", "tag": "Course", "votes": 0 },
+        { "id": "sd-2", "name": "ByteByteGo", "url": "https://bytebytego.com", "tag": "Paid", "votes": 0 },
+        { "id": "sd-3", "name": "System Design Primer", "url": "https://github.com/donnemartin/system-design-primer", "tag": "GitHub", "votes": 0 },
+        { "id": "sd-4", "name": "Designing Data-Intensive Apps", "url": "https://dataintensive.net", "tag": "Book", "votes": 0 }
+      ]
+    },
+    {
+      "name": "Interview Prep",
+      "icon": "MessageSquare",
+      "color": "text-pink-400",
+      "bg": "bg-pink-500/10",
+      "skills": ["interview", "placement", "hr", "behavioral", "career"],
+      "resources": [
+        { "id": "int-1", "name": "STAR method guide", "url": "https://www.themuse.com/advice/star-interview-method", "tag": "Guide", "votes": 0 },
+        { "id": "int-2", "name": "Pramp mock interviews", "url": "https://www.pramp.com", "tag": "Free", "votes": 0 },
+        { "id": "int-3", "name": "Behavioral question bank", "url": "https://www.techinterviewhandbook.org/behavioral-interview/", "tag": "Free", "votes": 0 },
+        { "id": "int-4", "name": "Negotiation 101", "url": "https://www.levels.fyi/blog/salary-negotiation.html", "tag": "Guide", "votes": 0 }
+      ]
+    },
+    {
+      "name": "Web Development",
+      "icon": "Globe",
+      "color": "text-orange-400",
+      "bg": "bg-orange-500/10",
+      "skills": ["web development", "frontend", "backend", "react", "javascript", "html", "css"],
+      "resources": [
+        { "id": "web-1", "name": "The Odin Project", "url": "https://www.theodinproject.com", "tag": "Free", "votes": 0 },
+        { "id": "web-2", "name": "MDN Web Docs", "url": "https://developer.mozilla.org", "tag": "Docs", "votes": 0 },
+        { "id": "web-3", "name": "Frontend Masters", "url": "https://frontendmasters.com", "tag": "Paid", "votes": 0 },
+        { "id": "web-4", "name": "Full Stack Open", "url": "https://fullstackopen.com/en/", "tag": "Free", "votes": 0 }
+      ]
+    },
+    {
+      "name": "DevOps & Cloud",
+      "icon": "Cloud",
+      "color": "text-sky-400",
+      "bg": "bg-sky-500/10",
+      "skills": ["devops", "cloud", "aws", "docker", "kubernetes", "ci/cd"],
+      "resources": [
+        { "id": "dev-1", "name": "AWS Free Tier", "url": "https://aws.amazon.com/free/", "tag": "Free", "votes": 0 },
+        { "id": "dev-2", "name": "Docker docs", "url": "https://docs.docker.com/get-started/", "tag": "Docs", "votes": 0 },
+        { "id": "dev-3", "name": "Kubernetes by example", "url": "https://kubernetesbyexample.com", "tag": "Free", "votes": 0 },
+        { "id": "dev-4", "name": "The DevOps Handbook", "url": "https://itrevolution.com/product/the-devops-handbook/", "tag": "Book", "votes": 0 }
+      ]
+    }
+  ]
+}

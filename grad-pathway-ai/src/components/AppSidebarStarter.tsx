@@ -12,6 +12,7 @@ import {
   Settings,
   Sparkles,
   Lock,
+  Terminal,
 } from "lucide-react";
 
 import { useState } from "react";
@@ -62,6 +63,7 @@ const items = [
     url: "/interview",
     icon: MessageSquare,
   },
+  { title: "Coding Practice", url: "/coding", icon:Terminal,},
   {
     title: "Project Ideas",
     url: "/projects",
@@ -90,7 +92,7 @@ export function AppSidebar() {
 
   const isLocked = (title: string) => {
     // Dashboard and AI Career Coach are unlocked for users without resume
-    if (title === "Dashboard" || title === "AI Career Coach" || title ==="Settings") return false;
+    if (title === "Dashboard" || title === "AI Career Coach" || title ==="Settings" || title ==="Coding Practice") return false;
     return true;
   };
 
@@ -130,46 +132,50 @@ export function AppSidebar() {
 
               <SidebarMenu>
 
-                {items.map((item) => (
+                {items.map((item) => {
+                  const Icon = item.icon;
 
-                  <SidebarMenuItem key={item.title}>
+                  return (
 
-                    {isLocked(item.title) ? (
+                    <SidebarMenuItem key={item.title}>
 
-                      <SidebarMenuButton
-                        onClick={() => setLockedOpen(true)}
-                        className="opacity-60 hover:opacity-100 cursor-pointer"
-                      >
-                        <item.icon className="h-4 w-4" />
+                      {isLocked(item.title) ? (
 
-                        <span className="flex-1">
-                          {item.title}
-                        </span>
+                        <SidebarMenuButton
+                          onClick={() => setLockedOpen(true)}
+                          className="opacity-60 hover:opacity-100 cursor-pointer"
+                        >
+                          {Icon ? <Icon className="h-4 w-4" /> : null}
 
-                        <Lock className="h-4 w-4 text-yellow-500" />
-
-                      </SidebarMenuButton>
-
-                    ) : (
-
-                      <SidebarMenuButton
-                        asChild
-                        isActive={isActive(item.url)}
-                      >
-                        <Link to={item.url}>
-                          <item.icon className="h-4 w-4" />
-
-                          <span>
+                          <span className="flex-1">
                             {item.title}
                           </span>
-                        </Link>
-                      </SidebarMenuButton>
 
-                    )}
+                          <Lock className="h-4 w-4 text-yellow-500" />
 
-                  </SidebarMenuItem>
+                        </SidebarMenuButton>
 
-                ))}
+                      ) : (
+
+                        <SidebarMenuButton
+                          asChild
+                          isActive={isActive(item.url)}
+                        >
+                          <Link to={item.url}>
+                            {Icon ? <Icon className="h-4 w-4" /> : null}
+
+                            <span>
+                              {item.title}
+                            </span>
+                          </Link>
+                        </SidebarMenuButton>
+
+                      )}
+
+                    </SidebarMenuItem>
+
+                  );
+                })}
 
               </SidebarMenu>
 

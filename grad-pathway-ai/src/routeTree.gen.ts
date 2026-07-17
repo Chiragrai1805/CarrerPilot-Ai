@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RootRouteImport } from './routes/root'
+import { Route as CodingRouteImport } from './routes/coding'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as LoginRouteImport } from './routes/Login'
 import { Route as IndexRouteImport } from './routes/index'
@@ -27,6 +28,11 @@ import { Route as AppAptitudeRouteImport } from './routes/_app.aptitude'
 const RootRoute = RootRouteImport.update({
   id: '/root',
   path: '/root',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CodingRoute = CodingRouteImport.update({
+  id: '/coding',
+  path: '/coding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppRoute = AppRouteImport.update({
@@ -97,6 +103,7 @@ const AppAptitudeRoute = AppAptitudeRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/Login': typeof LoginRoute
+  '/coding': typeof CodingRoute
   '/root': typeof RootRoute
   '/aptitude': typeof AppAptitudeRoute
   '/coach': typeof AppCoachRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/Login': typeof LoginRoute
+  '/coding': typeof CodingRoute
   '/root': typeof RootRoute
   '/aptitude': typeof AppAptitudeRoute
   '/coach': typeof AppCoachRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/Login': typeof LoginRoute
   '/_app': typeof AppRouteWithChildren
+  '/coding': typeof CodingRoute
   '/root': typeof RootRoute
   '/_app/aptitude': typeof AppAptitudeRoute
   '/_app/coach': typeof AppCoachRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/Login'
+    | '/coding'
     | '/root'
     | '/aptitude'
     | '/coach'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/Login'
+    | '/coding'
     | '/root'
     | '/aptitude'
     | '/coach'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/'
     | '/Login'
     | '/_app'
+    | '/coding'
     | '/root'
     | '/_app/aptitude'
     | '/_app/coach'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
   AppRoute: typeof AppRouteWithChildren
+  CodingRoute: typeof CodingRoute
   RootRoute: typeof RootRoute
 }
 
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       path: '/root'
       fullPath: '/root'
       preLoaderRoute: typeof RootRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coding': {
+      id: '/coding'
+      path: '/coding'
+      fullPath: '/coding'
+      preLoaderRoute: typeof CodingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app': {
@@ -332,6 +352,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
   AppRoute: AppRouteWithChildren,
+  CodingRoute: CodingRoute,
   RootRoute: RootRoute,
 }
 export const routeTree = rootRouteImport

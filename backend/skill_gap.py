@@ -23,11 +23,11 @@ def analyze_skill_gap(user_skills, target_role):
             "required_skills": [],
             "missing_skills": [],
         }
+    
     # ✅ Lowercase normalize karke match karo
     user_lower = [s.lower().strip() for s in user_skills]
     matched = []
     missing = []
-
     for skill in required_skills:
         skill_lower = skill.lower().strip()
         found = any(
@@ -38,9 +38,7 @@ def analyze_skill_gap(user_skills, target_role):
             matched.append(skill)
         else:
             missing.append(skill)
-
     score = int((len(matched) / len(required_skills)) * 100)
-
     return {
         "role": target_role,
         "match_score": score,

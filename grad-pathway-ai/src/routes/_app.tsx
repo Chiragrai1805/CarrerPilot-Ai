@@ -42,7 +42,7 @@ function AppLayout() {
       navigate({ to: "/dashboard" });
     }
     if (user.modeChosen && !user.hasResume) {
-      const allowed = ["/dashboard", "/coach", "/roadmap"];
+      const allowed = ["/dashboard", "/coach", "/roadmap","/coding"];
       const ok = allowed.some((p) => pathname.startsWith(p));
       if (!ok) navigate({ to: "/coach" });
     }

@@ -215,9 +215,14 @@ function ResumeDashboard({ onPrompt }: { onPrompt: (p: string) => void }) {
       <div className="grid md:grid-cols-2 gap-5">
 
         {/* Upload Resume card */}
-        <div className="rounded-2xl border border-border bg-card/60 p-7 flex flex-col">
-          <div className="h-12 w-12 rounded-xl bg-primary/10 grid place-items-center mb-5">
-            <Upload className="h-6 w-6 text-primary" />
+        <div className="rounded-2xl border border-border bg-card/60 p-7 flex flex-col
+  transition-all duration-200 cursor-pointer
+  hover:border-indigo-500/50
+  hover:shadow-[0_0_20px_rgba(99,102,241,0.15),-4px_0_12px_rgba(99,102,241,0.2)]
+  hover:-translate-y-1
+  hover:bg-card/80">
+  <div className="h-12 w-12 rounded-xl bg-primary/10 grid place-items-center mb-5">
+    <Upload className="h-6 w-6 text-primary" />
           </div>
           <h2 className="text-xl font-semibold mb-2">Analyse Your Resume</h2>
           <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">
@@ -239,9 +244,14 @@ function ResumeDashboard({ onPrompt }: { onPrompt: (p: string) => void }) {
         </div>
 
         {/* AI Career Coach card */}
-        <div className="rounded-2xl border border-border bg-card/60 p-7 flex flex-col">
-          <div className="h-12 w-12 rounded-xl bg-violet-500/10 grid place-items-center mb-5">
-            <Bot className="h-6 w-6 text-violet-400" />
+        <div className="rounded-2xl border border-border bg-card/60 p-7 flex flex-col
+           transition-all duration-200 cursor-pointer
+           hover:border-violet-500/50
+           hover:shadow-[0_0_20px_rgba(139,92,246,0.15),-4px_0_12px_rgba(139,92,246,0.2)]
+           hover:-translate-y-1
+           hover:bg-card/80">
+  <div className="h-12 w-12 rounded-xl bg-violet-500/10 grid place-items-center mb-5">
+    <Bot className="h-6 w-6 text-violet-400" />
           </div>
           <h2 className="text-xl font-semibold mb-2">AI Career Coach</h2>
           <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
@@ -289,9 +299,11 @@ function ResumeDashboard({ onPrompt }: { onPrompt: (p: string) => void }) {
             <button
               key={label}
               onClick={() => navigate({ to: route })}
-              className="group text-left rounded-2xl border border-border bg-card/60 p-4
-                hover:border-primary/50 hover:bg-card/80 transition-all duration-200 flex flex-col gap-3"
-            >
+             className="group text-left rounded-2xl border border-border bg-card/60 p-4
+  hover:border-indigo-500/50
+  hover:shadow-[0_0_16px_rgba(99,102,241,0.15)]
+  hover:-translate-y-1
+  transition-all duration-200 flex flex-col gap-3"            >
               <div className={`h-9 w-9 rounded-xl ${bg} grid place-items-center`}>
                 <Icon className={`h-4 w-4 ${color}`} />
               </div>

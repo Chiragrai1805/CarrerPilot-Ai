@@ -11,8 +11,10 @@ import {
   BookOpen,
   Settings,
   Sparkles,
+  Terminal,
 } from "lucide-react";
                                         
+import React from "react";
 import {
   Sidebar,
   SidebarContent,
@@ -57,6 +59,7 @@ const items = [
     url: "/interview",
     icon: MessageSquare,
   },
+  { title: "Coding Practice", url: "/coding", icon:Terminal },
   {
     title: "Project Ideas",
     url: "/projects",
@@ -129,7 +132,9 @@ export function AppSidebar() {
                       isActive={isActive(item.url)}
                     >
                       <Link to={item.url}>
-                        <item.icon className="h-4 w-4" />
+                        {item.icon && React.createElement(item.icon, {
+                          className: "h-4 w-4",
+                        })}
 
                         <span>
                           {item.title}
