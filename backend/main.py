@@ -228,3 +228,139 @@ async def save_profile(request: ProfileRequest, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(profile)
     return {"success": True, "message": "Profile saved successfully"}
+
+# Add this to your main.py
+
+import subprocess
+import tempfile
+import os
+import time
+
+class CompileRequest(BaseModel):
+    code:     str
+    language: str
+    version:  str
+    stdin:    str = ""
+
+@app.post("/compile")
+async def compile_code(request: CompileRequest):
+    code     = request.code
+    language = request.language
+    stdin    = request.stdin
+
+    try:
+        start = time.time()
+
+        # ── Python ────────────────────────────────────────────────────────────
+        if language == "python3":
+            with tempfile.NamedTemporaryFile(suffix=".py", delete=False, mode="w") as f:
+                f.write(code); fname = f.name
+            result = subprocess.run(
+                ["python", fname],
+                input=stdin, capture_output=True, text=True, timeout=10
+            )
+            os.unlink(fname)
+
+        # ── JavaScript ────────────────────────────────────────────────────────
+        elif language == "nodejs":
+            with tempfile.NamedTemporaryFile(suffix=".js", delete=False, mode="w") as f:
+                f.write(code); fname = f.name
+            result = subprocess.run(
+                ["node", fname],
+                input=stdin, capture_output=True, text=True, timeout=10
+            )
+            os.unlink(fname)
+
+        # ── C ─────────────────────────────────────────────────────────────────
+        elif language == "c":
+            with tempfile.NamedTemporaryFile(suffix=".c", delete=False, mode="w") as f:
+                f.write(code); fname = f.name
+            out_file = fname.replace(".c", "")
+            subprocess.run(["gcc", fname, "-o", out_file], check=True, timeout=15)
+            result = subprocess.run(
+                [out_file], input=stdin, capture_output=True, text=True, timeout=10
+            )
+            os.unlink(fname); os.unlink(out_file)
+
+        # ── C++ ───────────────────────────────────────────────────────────────
+        elif language == "cpp17":
+            with tempfile.NamedTemporaryFile(suffix=".cpp", delete=False, mode="w") as f:
+                f.write(code); fname = f.name
+            out_file = fname.replace(".cpp", "")
+            subprocess.run(["g++", "-std=c++17", fname, "-o", out_file], check=True, timeout=15)
+            result = subprocess.run(
+                [out_file], input=stdin, capture_output=True, text=True, timeout=10
+            )
+            os.unlink(fname); os.unlink(out_file)
+
+        # ── Java ──────────────────────────────────────────────────────────────
+        elif language == "java":
+            with tempfile.NamedTemporaryFile(suffix=".java", delete=False,
+                                             mode="w", prefix="Main") as f:
+                f.write(code); fname = f.name
+            dir_name = os.path.dirname(fname)
+            subprocess.run(["javac", fname], check=True, timeout=15)
+            result = subprocess.run(
+                ["java", "-cp", dir_name, "Main"],
+                input=stdin, capture_output=True, text=True, timeout=10
+            )
+            os.unlink(fname)
+
+        # ── Go ────────────────────────────────────────────────────────────────
+        elif language == "go":
+            with tempfile.NamedTemporaryFile(suffix=".go", delete=False, mode="w") as f:
+                f.write(code); fname = f.name
+            result = subprocess.run(
+                ["go", "run", fname],
+                input=stdin, capture_output=True, text=True, timeout=15
+            )
+            os.unlink(fname)
+
+        # ── Rust ──────────────────────────────────────────────────────────────
+        elif language == "rust":
+            with tempfile.NamedTemporaryFile(suffix=".rs", delete=False, mode="w") as f:
+                f.write(code); fname = f.name
+            out_file = fname.replace(".rs", "")
+            subprocess.run(["rustc", fname, "-o", out_file], check=True, timeout=30)
+            result = subprocess.run(
+                [out_file], input=stdin, capture_output=True, text=True, timeout=10
+            )
+            os.unlink(fname); os.unlink(out_file)
+
+        # ── Kotlin ────────────────────────────────────────────────────────────
+        elif language == "kotlin":
+            with tempfile.NamedTemporaryFile(suffix=".kt", delete=False, mode="w") as f:
+                f.write(code); fname = f.name
+            out_file = fname.replace(".kt", ".jar")
+            subprocess.run(["kotlinc", fname, "-include-runtime", "-d", out_file],
+                          check=True, timeout=30)
+            result = subprocess.run(
+                ["java", "-jar", out_file],
+                input=stdin, capture_output=True, text=True, timeout=10
+            )
+            os.unlink(fname); os.unlink(out_file)
+
+        else:
+            return {"output": "", "error": f"Language {language} not supported",
+                    "status": "Error", "time": "N/A", "memory": "N/A"}
+
+        elapsed = f"{time.time() - start:.2f}s"
+        is_error = result.returncode != 0
+
+        return {
+            "output": result.stdout,
+            "error":  result.stderr,
+            "status": "Error" if is_error else "Accepted",
+            "time":   elapsed,
+            "memory": "N/A",
+        }
+
+    except subprocess.TimeoutExpired:
+        return {"output": "", "error": "Time limit exceeded (10s)",
+                "status": "TLE", "time": "10s+", "memory": "N/A"}
+    except subprocess.CalledProcessError as e:
+        return {"output": "", "error": e.stderr or str(e),
+                "status": "Compilation Error", "time": "N/A", "memory": "N/A"}
+    except Exception as e:
+        return {"output": "", "error": str(e),
+                "status": "Error", "time": "N/A", "memory": "N/A"}

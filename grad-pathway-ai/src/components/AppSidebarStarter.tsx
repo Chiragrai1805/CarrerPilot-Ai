@@ -223,8 +223,7 @@ export function AppSidebar() {
             </div>
 
             <p className="text-xs text-muted-foreground mt-2">
-              Complete your profile to unlock
-              personalized AI recommendations.
+              Your placement journey starts with a resume. Generate one with AI and discover the skills recruiters are looking for.
             </p>
 
           </div>

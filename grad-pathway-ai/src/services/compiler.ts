@@ -1,15 +1,15 @@
-const CLIENT_ID     = import.meta.env.VITE_JDOODLE_CLIENT_ID
-const CLIENT_SECRET = import.meta.env.VITE_JDOODLE_SECRET
+// Uses your own FastAPI backend — no external API key needed
+const API_BASE = "http://127.0.0.1:8000"
 
 export const LANGUAGE_CONFIG = [
-  { id: "python",     name: "Python 3",   icon: "🐍", file: "main.py",   jdoodle: "python3",     version: "3" },
-  { id: "java",       name: "Java",       icon: "☕", file: "Main.java", jdoodle: "java",        version: "4" },
-  { id: "c",          name: "C",          icon: "⚙️", file: "main.c",    jdoodle: "c",           version: "5" },
-  { id: "cpp",        name: "C++",        icon: "⚡", file: "main.cpp",  jdoodle: "cpp17",       version: "1" },
-  { id: "kotlin",     name: "Kotlin",     icon: "🎯", file: "main.kt",   jdoodle: "kotlin",      version: "3" },
-  { id: "javascript", name: "JavaScript", icon: "🟨", file: "main.js",   jdoodle: "nodejs",      version: "4" },
-  { id: "rust",       name: "Rust",       icon: "🦀", file: "main.rs",   jdoodle: "rust",        version: "4" },
-  { id: "go",         name: "Go",         icon: "🐹", file: "main.go",   jdoodle: "go",          version: "4" },
+  { id: "python",     name: "Python 3",   icon: "🐍", file: "main.py",   lang: "python3",    version: "3" },
+  { id: "java",       name: "Java",       icon: "☕", file: "Main.java", lang: "java",       version: "4" },
+  { id: "c",          name: "C",          icon: "⚙️", file: "main.c",    lang: "c",          version: "5" },
+  { id: "cpp",        name: "C++",        icon: "⚡", file: "main.cpp",  lang: "cpp17",      version: "1" },
+  { id: "kotlin",     name: "Kotlin",     icon: "🎯", file: "main.kt",   lang: "kotlin",     version: "3" },
+  { id: "javascript", name: "JavaScript", icon: "🟨", file: "main.js",   lang: "nodejs",     version: "4" },
+  { id: "rust",       name: "Rust",       icon: "🦀", file: "main.rs",   lang: "rust",       version: "4" },
+  { id: "go",         name: "Go",         icon: "🐹", file: "main.go",   lang: "go",         version: "4" },
 ]
 
 export const DEFAULT_CODE: Record<string, string> = {
@@ -69,64 +69,33 @@ export async function compileCode(
   if (!langConfig) throw new Error("Language not supported")
 
   try {
-    const response = await fetch(
-      "/api/jdoodle/v1/execute",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          clientId:       CLIENT_ID,
-          clientSecret:   CLIENT_SECRET,
-          script:         code,
-          language:       langConfig.jdoodle,
-          versionIndex:   langConfig.version,
-          stdin:          stdin,
-        })
-      }
-    )
+    const response = await fetch(`${API_BASE}/compile`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        code:     code,
+        language: langConfig.lang,
+        version:  langConfig.version,
+        stdin:    stdin,
+      })
+    })
 
-    const text = await response.text()
-    console.log("JDoodle raw response:", text)
-
-    let data: any = {}
-    try {
-      data = JSON.parse(text)
-    } catch {
-      return {
-        output: "",
-        error:  "Invalid response from compiler.",
-        status: "Error",
-        time:   "N/A",
-        memory: "N/A",
-      }
-    }
-
-    console.log("JDoodle response:", data)
-
-    // JDoodle returns output in "output" field
-    const output = data.output || ""
-    const error  = data.error  || ""
-
-    // Check if output contains error
-    const isError = data.statusCode !== 200 ||
-                 output.includes("error:") ||
-                 output.includes("Error:")
+    const data = await response.json()
+    console.log("Compiler response:", data)
 
     return {
-      output: isError ? ""     : output,
-      error:  isError ? output : error,
-      status: isError ? "Error" : "Accepted",
-      time:   data.cpuTime    ? `${data.cpuTime}s`    : "N/A",
-      memory: data.memory     ? `${data.memory} KB`   : "N/A",
+      output: data.output  || "",
+      error:  data.error   || "",
+      status: data.status  || "Error",
+      time:   data.time    || "N/A",
+      memory: data.memory  || "N/A",
     }
 
   } catch (err) {
     console.error("Compiler error:", err)
     return {
       output: "",
-      error:  "Failed to connect to compiler.",
+      error:  "Failed to connect to backend. Make sure FastAPI is running.",
       status: "Error",
       time:   "N/A",
       memory: "N/A",

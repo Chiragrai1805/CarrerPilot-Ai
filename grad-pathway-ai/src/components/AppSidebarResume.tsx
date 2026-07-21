@@ -197,8 +197,7 @@ export function AppSidebar() {
             </div>
 
             <p className="text-xs text-muted-foreground mt-2">
-              Complete your profile to unlock
-              personalized AI recommendations.
+             Unlock your full potential with personalized career guidance, skill recommendations, and placement-focused insights.
             </p>
 
           </div>

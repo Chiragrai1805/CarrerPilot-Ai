@@ -161,7 +161,7 @@ function Resources() {
 
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold">Curated Resources</h1>
+        <h1 className="text-3xl font-bold"> Resources</h1>
         <p className="text-muted-foreground mt-1">
           Hand-picked learning materials for every milestone.
         </p>

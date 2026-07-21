@@ -11,11 +11,8 @@ EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
 SMTP_SERVER = os.getenv("SMTP_SERVER")
 SMTP_PORT = int(os.getenv("SMTP_PORT"))
 
-
 def send_otp_email(receiver_email: str, otp: str):
-
     message = EmailMessage()
-
     message["Subject"] = "CareerPilot AI - Email Verification"
     message["From"] = EMAIL_ADDRESS
     message["To"] = receiver_email
@@ -39,14 +36,11 @@ CareerPilot AI Team
 
     try:
         with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
-
             server.starttls()
-
             server.login(
                 EMAIL_ADDRESS,
                 EMAIL_PASSWORD
             )
-
             server.send_message(message)
 
             print("Email sent successfully.")
